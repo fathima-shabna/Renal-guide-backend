@@ -1,0 +1,111 @@
+from rest_framework.serializers import ModelSerializer
+from rest_framework import serializers
+
+from RenalGuideApp.models import *
+
+class LoginTableSerializer(ModelSerializer):
+    class Meta:
+        model = LoginTable
+        fields=['username', 'password', 'usertype']
+
+class CaretakerTableSerializer(ModelSerializer):
+    class Meta:
+        model = CaretakerTable
+        fields=['name', 'age', 'phonenumber','sex','email']
+class DoctorTableSerializer(ModelSerializer):
+    class Meta:
+        model = DoctorTable
+        fields=['id','name','age','phonenumber','sex','email','image','qualification','experience']
+class DoctorEditSerializer(ModelSerializer):
+    class Meta:
+        model = DoctorTable
+        fields=['name','age','phonenumber','sex','email','qualification','experience']
+class NurseTableSerializer(ModelSerializer):
+    class Meta:
+        model = NurseTable
+        fields=['name', 'age','phonenumber','sex','email','qualification','experience']                  
+class PatientTableSerializer(ModelSerializer):
+    class Meta:
+        model = PatientTable
+        fields=['name', 'age','sex', 'bloodgroup', 'diagnosis'] 
+class ViewPatientTableSerializer(ModelSerializer):
+    class Meta:
+        model = PatientTable
+        fields=['name', 'age','sex', 'bloodgroup', 'diagnosis','id'] 
+
+class PatientRecordsSerializer(ModelSerializer):
+    PATIENTID = ViewPatientTableSerializer(read_only=True)
+
+    class Meta:
+        model = PatientRecordsTable
+        fields = ['id','record','uploaded_date','PATIENTID']
+
+
+class SlotTableSerializer(ModelSerializer):
+    class Meta:
+        model = SlotTable
+        fields=['id','date','time', 'availability']  
+
+class SlotBookingSerializer(ModelSerializer):
+    class Meta:
+        model = SlotBookingTable
+        fields = '__all__'
+ 
+
+class SlothistorySerializer(ModelSerializer):
+      date=serializers.DateField(source='SLOT.date')
+      time=serializers.TimeField(source='SLOT.time')
+      class Meta:
+        model = SlotBookingTable
+        fields=['CARETAKERID','SLOT','status','date','time']   
+
+
+# class RequestTableForm(ModelForm):
+#     class Meta:
+#         model = RequestTable
+#         fields=['status','time','date']
+class NotificationTableSerializer(ModelSerializer):
+    class Meta:
+        model = NotificationTable
+        fields=['notification','date']
+        
+class SlotnotificationTableSerializer(ModelSerializer):
+    class Meta:
+        model = SlotnotificationTable
+        fields=['slotnotification']
+
+class CountTableSerializer(ModelSerializer):
+    class Meta:
+        model = CountTable
+        fields=['count']
+class MessageTableSerializer(ModelSerializer):
+    class Meta:
+        model = MessageTable
+        fields=['message']
+class PrescriptionTableSerializer(ModelSerializer):
+    doctor_name = serializers.CharField(source='APPOINTMENTID.DOCTORID.name', read_only=True)
+    class Meta:
+        model = PrescriptionTable
+        fields=['prescription','date', 'doctor_name']
+class DietTableSerializer(ModelSerializer):
+    class Meta:
+        model = DietTable
+        fields=['diet']
+class AppointmentTableSerializer(ModelSerializer):
+    class Meta:
+        model = AppointmentTable
+        fields='__all__'
+class PreHDTableSerializer(ModelSerializer):
+    class Meta:
+        model = PreHDTable
+        fields=['date','numberofHD','bloodpressure','temperature','weight','weightgain']
+class PostHDTableSerializer(ModelSerializer):
+    class Meta:
+        model = PostHDTable
+        fields=['date','numberofHD','bloodpressure','temperature','weight','weightloss']        
+
+class AppointmentHistory(ModelSerializer):
+    doctorname = serializers.CharField(source='DOCTORID.name')
+    class Meta:
+        model = AppointmentTable
+        fields = ['date','time', 'status','doctorname' ]
